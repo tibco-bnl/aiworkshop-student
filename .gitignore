@@ -1,3 +1,7 @@
+# prevent flogo binaries from being committed
+**/flogo-engine
+**/*.testresult
+
 # Compiled class file
 *.class
 
