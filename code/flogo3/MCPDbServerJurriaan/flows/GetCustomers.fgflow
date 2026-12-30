@@ -1,0 +1,221 @@
+{
+  "contrib": "W3siaWQiOiJQb3N0Z3JlU1FMIiwiaXNVc2VyRXh0ZW5zaW9uIjpmYWxzZSwibmFtZSI6IlBvc3RncmVTUUwiLCJyZWYiOiJnaXRodWIuY29tL3RpYmNvL3dpLXBvc3RncmVzL3NyYy9hcHAvUG9zdGdyZVNRTCIsInMzbG9jYXRpb24iOiJUaWJjby9Qb3N0Z3JlU1FMIiwidGFnIjoiMy43LjMtYjM5IiwidmVyc2lvbiI6IjMuNy4zIn1d",
+  "data": {
+    "description": "",
+    "fe_metadata": "eyJTdGFydEFjdGl2aXR5Ijp7IngiOjEwMCwieSI6MTAwfSwiUG9zdGdyZVNRTFF1ZXJ5Ijp7IngiOjI3MiwieSI6OTF9LCJSZXR1cm4iOnsieCI6NTE4LCJ5Ijo4N319",
+    "links": [
+      {
+        "from": "StartActivity",
+        "id": 1,
+        "label": "StartActivity to PostgreSQLQuery",
+        "to": "PostgreSQLQuery",
+        "type": "label"
+      },
+      {
+        "from": "PostgreSQLQuery",
+        "id": 2,
+        "label": "PostgreSQLQuery to Return",
+        "to": "Return",
+        "type": "label"
+      }
+    ],
+    "metadata": {
+      "fe_metadata": {
+        "input": "{\"type\":\"object\",\"title\":\"MCPServer\",\"properties\":{\"arguments\":{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"properties\":{}},\"httpHeaders\":{\"type\":\"params\"}}}",
+        "output": "{\"type\":\"object\",\"title\":\"Inputs\",\"properties\":{\"response\":{\"type\":\"object\",\"properties\":{\"data\":{\"type\":\"string\"},\"error\":{\"type\":\"string\"}}}},\"required\":[\"response\"]}"
+      },
+      "input": [
+        {
+          "name": "arguments",
+          "type": "object"
+        },
+        {
+          "name": "httpHeaders",
+          "type": "params"
+        }
+      ],
+      "output": [
+        {
+          "name": "response",
+          "schema": {
+            "type": "json",
+            "value": "{\"data\":{\"type\":\"string\"},\"error\":{\"type\":\"string\"}}"
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "name": "GetCustomers",
+    "tasks": [
+      {
+        "activity": {
+          "ref": "github.com/project-flogo/contrib/activity/noop"
+        },
+        "description": "NoOp Activity",
+        "id": "StartActivity",
+        "name": "StartActivity"
+      },
+      {
+        "activity": {
+          "feSchemaMap": {},
+          "input": {
+            "Connection": "conn://PostgreSQL.fgconn",
+            "Fields": [
+              {
+                "FieldName": "customer_id",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "INTEGER",
+                "isEditable": false
+              },
+              {
+                "FieldName": "company_name",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "VARCHAR",
+                "isEditable": false
+              },
+              {
+                "FieldName": "contact_email",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "VARCHAR",
+                "isEditable": false
+              },
+              {
+                "FieldName": "contact_phone",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "VARCHAR",
+                "isEditable": false
+              },
+              {
+                "FieldName": "billing_address",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "LONGVARCHAR",
+                "isEditable": false
+              },
+              {
+                "FieldName": "shipping_address",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "LONGVARCHAR",
+                "isEditable": false
+              },
+              {
+                "FieldName": "created_at",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "TIMESTAMP",
+                "isEditable": false
+              }
+            ],
+            "Query": "SELECT * \n  FROM public.customers \n  ORDER BY customer_id ASC;",
+            "QueryName": "",
+            "RuntimeQuery": "",
+            "Schema": "public",
+            "State": "77fd8ffb-cf36-4058-b3af-f5d71f09242fSELECT * \n  FROM public.customers \n  ORDER BY customer_id ASC;",
+            "manualmode": false
+          },
+          "ref": "github.com/tibco/wi-postgres/src/app/PostgreSQL/activity/query",
+          "schemas": {
+            "input": {
+              "input": {
+                "fe_metadata": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"definitions\":{},\"properties\":{\"parameters\":{\"type\":\"object\",\"properties\":{}}}}",
+                "type": "json",
+                "value": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"definitions\":{},\"properties\":{\"parameters\":{\"type\":\"object\",\"properties\":{}}}}"
+              }
+            },
+            "output": {
+              "Output": {
+                "fe_metadata": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"definitions\":{},\"properties\":{\"records\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"customer_id\":{\"type\":\"integer\"},\"company_name\":{\"type\":\"string\"},\"contact_email\":{\"type\":\"string\"},\"contact_phone\":{\"type\":\"string\"},\"billing_address\":{\"type\":\"string\"},\"shipping_address\":{\"type\":\"string\"},\"created_at\":{\"type\":\"string\",\"format\":\"time\"}}}}}}",
+                "type": "json",
+                "value": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"definitions\":{},\"properties\":{\"records\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"customer_id\":{\"type\":\"integer\"},\"company_name\":{\"type\":\"string\"},\"contact_email\":{\"type\":\"string\"},\"contact_phone\":{\"type\":\"string\"},\"billing_address\":{\"type\":\"string\"},\"shipping_address\":{\"type\":\"string\"},\"created_at\":{\"type\":\"string\",\"format\":\"time\"}}}}}}"
+              }
+            }
+          }
+        },
+        "description": "This activity executes query on a PostgreSQL database",
+        "id": "PostgreSQLQuery",
+        "name": "PostgreSQLQuery",
+        "settings": {
+          "retryOnError": {
+            "count": 0,
+            "interval": 0
+          }
+        }
+      },
+      {
+        "activity": {
+          "ref": "github.com/project-flogo/contrib/activity/actreturn",
+          "settings": {
+            "mappings": {
+              "toolResult": {
+                "mapping": {
+                  "data": "=coerce.toString($activity[PostgreSQLQuery].Output)"
+                }
+              }
+            }
+          }
+        },
+        "description": "Simple Return Activity",
+        "id": "Return",
+        "name": "Return"
+      }
+    ],
+    "triggerHandlers": [
+      {
+        "action": {
+          "output": {
+            "response": {
+              "mapping": {
+                "data": "=$.toolResult.data"
+              }
+            }
+          }
+        },
+        "description": "",
+        "reply": {
+          "outputSchema": ""
+        },
+        "schemas": {
+          "output": {
+            "arguments": {
+              "fe_metadata": "{}",
+              "type": "json",
+              "value": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"properties\":{}}"
+            }
+          },
+          "reply": {
+            "response": {
+              "fe_metadata": "{\r\n    \"type\": \"object\",\r\n  \"properties\": {\r\n    \"data\": {\r\n      \"type\": \"string\"\r\n    },\r\n    \"error\": {\r\n      \"type\": \"string\"\r\n    }\r\n }\r\n}",
+              "type": "json",
+              "value": "{\r\n    \"type\": \"object\",\r\n  \"properties\": {\r\n    \"data\": {\r\n      \"type\": \"string\"\r\n    },\r\n    \"error\": {\r\n      \"type\": \"string\"\r\n    }\r\n }\r\n}"
+            }
+          }
+        },
+        "settings": {
+          "destructiveToolHint": false,
+          "handlerDescription": "Get the collection of customers",
+          "handlerName": "GetCustomers",
+          "handlerType": "Tool",
+          "idempotentToolHint": false,
+          "openWorldToolHint": true,
+          "readOnlyToolHint": false,
+          "resourceUri": "",
+          "scope": "",
+          "toolTitle": ""
+        },
+        "trigger": "trigger://MCPServer.fgtrigger"
+      }
+    ]
+  },
+  "imports": [
+    "github.com/project-flogo/contrib/activity/noop",
+    "github.com/tibco/wi-postgres/src/app/PostgreSQL/activity/query",
+    "github.com/project-flogo/contrib/activity/actreturn",
+    "github.com/project-flogo/contrib/function/coerce"
+  ],
+  "type": "flogo:flow"
+}

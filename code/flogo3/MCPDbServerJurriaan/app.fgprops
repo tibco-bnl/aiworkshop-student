@@ -1,0 +1,67 @@
+{
+  "data": {
+    "defaultProfile": "default",
+    "profiles": {
+      "default": {
+        "PostgreSQL.PostgreSQL.Connection_Retry_Delay": 5,
+        "PostgreSQL.PostgreSQL.Connection_Timeout": 20,
+        "PostgreSQL.PostgreSQL.Database_Name": "tibcoai",
+        "PostgreSQL.PostgreSQL.Host": "40.74.47.190",
+        "PostgreSQL.PostgreSQL.Maximum_Connection_Lifetime": "0",
+        "PostgreSQL.PostgreSQL.Maximum_Connection_Retry_Attempts": 3,
+        "PostgreSQL.PostgreSQL.Maximum_Idle_Connections": 2,
+        "PostgreSQL.PostgreSQL.Maximum_Open_Connections": 0,
+        "PostgreSQL.PostgreSQL.Password": "",
+        "PostgreSQL.PostgreSQL.Port": 5432,
+        "PostgreSQL.PostgreSQL.User": "tibco"
+      }
+    },
+    "properties": [
+      {
+        "name": "PostgreSQL.PostgreSQL.Host",
+        "type": "string"
+      },
+      {
+        "name": "PostgreSQL.PostgreSQL.Port",
+        "type": "float64"
+      },
+      {
+        "name": "PostgreSQL.PostgreSQL.Database_Name",
+        "type": "string"
+      },
+      {
+        "name": "PostgreSQL.PostgreSQL.User",
+        "type": "string"
+      },
+      {
+        "name": "PostgreSQL.PostgreSQL.Password",
+        "type": "string"
+      },
+      {
+        "name": "PostgreSQL.PostgreSQL.Maximum_Open_Connections",
+        "type": "float64"
+      },
+      {
+        "name": "PostgreSQL.PostgreSQL.Maximum_Idle_Connections",
+        "type": "float64"
+      },
+      {
+        "name": "PostgreSQL.PostgreSQL.Maximum_Connection_Lifetime",
+        "type": "string"
+      },
+      {
+        "name": "PostgreSQL.PostgreSQL.Maximum_Connection_Retry_Attempts",
+        "type": "float64"
+      },
+      {
+        "name": "PostgreSQL.PostgreSQL.Connection_Retry_Delay",
+        "type": "float64"
+      },
+      {
+        "name": "PostgreSQL.PostgreSQL.Connection_Timeout",
+        "type": "float64"
+      }
+    ]
+  },
+  "type": "flogo:properties"
+}

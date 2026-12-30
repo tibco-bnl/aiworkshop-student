@@ -1,0 +1,224 @@
+{
+  "contrib": "W3siaWQiOiJQb3N0Z3JlU1FMIiwiaXNVc2VyRXh0ZW5zaW9uIjpmYWxzZSwibmFtZSI6IlBvc3RncmVTUUwiLCJyZWYiOiJnaXRodWIuY29tL3RpYmNvL3dpLXBvc3RncmVzL3NyYy9hcHAvUG9zdGdyZVNRTCIsInMzbG9jYXRpb24iOiJUaWJjby9Qb3N0Z3JlU1FMIiwidGFnIjoiMy43LjMtYjM5IiwidmVyc2lvbiI6IjMuNy4zIn1d",
+  "data": {
+    "description": "",
+    "fe_metadata": "eyJTdGFydEFjdGl2aXR5Ijp7IngiOjEwMCwieSI6MTAwfSwiUG9zdGdyZVNRTFF1ZXJ5Ijp7IngiOjI4MiwieSI6OTl9LCJSZXR1cm4iOnsieCI6NDc3LCJ5IjoxMDN9fQ==",
+    "links": [
+      {
+        "from": "StartActivity",
+        "id": 1,
+        "label": "StartActivity to PostgreSQLQuery",
+        "to": "PostgreSQLQuery",
+        "type": "label"
+      },
+      {
+        "from": "PostgreSQLQuery",
+        "id": 2,
+        "label": "PostgreSQLQuery to Return",
+        "to": "Return",
+        "type": "label"
+      }
+    ],
+    "metadata": {
+      "fe_metadata": {
+        "input": "{\"type\":\"object\",\"title\":\"MCPServer\",\"properties\":{\"arguments\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"orderID\":{\"type\":\"integer\",\"description\":\"The unique numeric identifier for the order\"}},\"required\":[\"orderID\"]}}}",
+        "output": "{\"type\":\"object\",\"title\":\"Inputs\",\"properties\":{\"toolResult\":{\"type\":\"object\",\"properties\":{\"data\":{\"type\":\"string\"},\"error\":{\"type\":\"string\"},\"success\":{\"type\":\"boolean\"}}}},\"required\":[]}"
+      },
+      "input": [
+        {
+          "name": "arguments",
+          "schema": {
+            "type": "json",
+            "value": "{\"orderID\":{\"type\":\"integer\",\"description\":\"The unique numeric identifier for the order\"}}"
+          },
+          "type": "object"
+        }
+      ],
+      "output": [
+        {
+          "name": "toolResult",
+          "schema": {
+            "type": "json",
+            "value": "{\"data\":{\"type\":\"string\"},\"error\":{\"type\":\"string\"},\"success\":{\"type\":\"boolean\"}}"
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "name": "GetOrder_Items",
+    "tasks": [
+      {
+        "activity": {
+          "ref": "github.com/project-flogo/contrib/activity/noop"
+        },
+        "description": "NoOp Activity",
+        "id": "StartActivity",
+        "name": "StartActivity"
+      },
+      {
+        "activity": {
+          "feSchemaMap": {},
+          "input": {
+            "Connection": "conn://PostgreSQL.fgconn",
+            "Fields": [
+              {
+                "FieldName": "orderid",
+                "Parameter": true,
+                "Selected": false,
+                "Type": "INTEGER",
+                "isEditable": false
+              },
+              {
+                "FieldName": "order_item_id",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "INTEGER",
+                "isEditable": false
+              },
+              {
+                "FieldName": "order_id",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "INTEGER",
+                "isEditable": false
+              },
+              {
+                "FieldName": "product_id",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "INTEGER",
+                "isEditable": false
+              },
+              {
+                "FieldName": "quantity",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "INTEGER",
+                "isEditable": false
+              },
+              {
+                "FieldName": "unit_price",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "NUMERIC",
+                "isEditable": false
+              }
+            ],
+            "Query": "SELECT * FROM public.order_items where order_id=?orderid\nORDER BY order_item_id ASC;",
+            "QueryName": "",
+            "RuntimeQuery": "",
+            "Schema": "public",
+            "State": "8658c6cd-cb70-4eea-bc28-d860da25d08dSELECT * FROM public.order_items where order_id=?orderid\nORDER BY order_item_id ASC;",
+            "input": {
+              "mapping": {
+                "parameters": {
+                  "orderid": "=$flow.arguments.orderID"
+                }
+              }
+            },
+            "manualmode": false
+          },
+          "ref": "github.com/tibco/wi-postgres/src/app/PostgreSQL/activity/query",
+          "schemas": {
+            "input": {
+              "input": {
+                "fe_metadata": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"definitions\":{},\"properties\":{\"parameters\":{\"type\":\"object\",\"properties\":{\"orderid\":{\"type\":\"integer\"}}}}}",
+                "type": "json",
+                "value": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"definitions\":{},\"properties\":{\"parameters\":{\"type\":\"object\",\"properties\":{\"orderid\":{\"type\":\"integer\"}}}}}"
+              }
+            },
+            "output": {
+              "Output": {
+                "fe_metadata": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"definitions\":{},\"properties\":{\"records\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"order_item_id\":{\"type\":\"integer\"},\"order_id\":{\"type\":\"integer\"},\"product_id\":{\"type\":\"integer\"},\"quantity\":{\"type\":\"integer\"},\"unit_price\":{\"type\":\"number\"}}}}}}",
+                "type": "json",
+                "value": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"definitions\":{},\"properties\":{\"records\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"order_item_id\":{\"type\":\"integer\"},\"order_id\":{\"type\":\"integer\"},\"product_id\":{\"type\":\"integer\"},\"quantity\":{\"type\":\"integer\"},\"unit_price\":{\"type\":\"number\"}}}}}}"
+              }
+            }
+          }
+        },
+        "description": "This activity executes query on a PostgreSQL database",
+        "id": "PostgreSQLQuery",
+        "name": "PostgreSQLQuery",
+        "settings": {
+          "retryOnError": {
+            "count": 0,
+            "interval": 0
+          }
+        }
+      },
+      {
+        "activity": {
+          "ref": "github.com/project-flogo/contrib/activity/actreturn",
+          "settings": {
+            "mappings": {
+              "toolResult": {
+                "mapping": {
+                  "data": "=coerce.toString($activity[PostgreSQLQuery].Output)"
+                }
+              }
+            }
+          }
+        },
+        "description": "Simple Return Activity",
+        "id": "Return",
+        "name": "Return"
+      }
+    ],
+    "triggerHandlers": [
+      {
+        "action": {
+          "input": {
+            "arguments": "=$.arguments"
+          },
+          "output": {
+            "response": {
+              "mapping": {
+                "data": "=$.toolResult.data"
+              }
+            }
+          }
+        },
+        "description": "",
+        "reply": {
+          "outputSchema": ""
+        },
+        "schemas": {
+          "output": {
+            "arguments": {
+              "fe_metadata": "{\r\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"orderID\": {\r\n      \"type\": \"integer\",\r\n      \"description\": \"The unique numeric identifier for the order\"\r\n    }\r\n  },\r\n  \"required\": [\"orderID\"]\r\n}",
+              "type": "json",
+              "value": "{\r\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"orderID\": {\r\n      \"type\": \"integer\",\r\n      \"description\": \"The unique numeric identifier for the order\"\r\n    }\r\n  },\r\n  \"required\": [\"orderID\"]\r\n}"
+            }
+          },
+          "reply": {
+            "response": {
+              "fe_metadata": "{\r\n    \"type\": \"object\",\r\n  \"properties\": {\r\n    \"data\": {\r\n      \"type\": \"string\"\r\n    },\r\n    \"error\": {\r\n      \"type\": \"string\"\r\n    }\r\n }\r\n}",
+              "type": "json",
+              "value": "{\r\n    \"type\": \"object\",\r\n  \"properties\": {\r\n    \"data\": {\r\n      \"type\": \"string\"\r\n    },\r\n    \"error\": {\r\n      \"type\": \"string\"\r\n    }\r\n }\r\n}"
+            }
+          }
+        },
+        "settings": {
+          "destructiveToolHint": false,
+          "handlerDescription": "Get a list of orders items for a specific orderID",
+          "handlerName": "GetOrderItems",
+          "handlerType": "Tool",
+          "idempotentToolHint": false,
+          "openWorldToolHint": true,
+          "readOnlyToolHint": false,
+          "resourceUri": "",
+          "scope": "",
+          "toolTitle": ""
+        },
+        "trigger": "trigger://MCPServer.fgtrigger"
+      }
+    ]
+  },
+  "imports": [
+    "github.com/project-flogo/contrib/activity/noop",
+    "github.com/tibco/wi-postgres/src/app/PostgreSQL/activity/query",
+    "github.com/project-flogo/contrib/activity/actreturn",
+    "github.com/project-flogo/contrib/function/coerce"
+  ],
+  "type": "flogo:flow"
+}

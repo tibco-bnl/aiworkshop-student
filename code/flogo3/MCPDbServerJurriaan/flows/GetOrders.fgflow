@@ -1,0 +1,247 @@
+{
+  "type": "flogo:flow",
+  "data": {
+    "name": "GetOrders",
+    "description": "",
+    "links": [
+      {
+        "id": 1,
+        "from": "StartActivity",
+        "to": "PostgreSQLQuery",
+        "type": "label",
+        "label": "StartActivity to PostgreSQLQuery"
+      },
+      {
+        "id": 2,
+        "from": "PostgreSQLQuery",
+        "to": "Return",
+        "type": "label",
+        "label": "PostgreSQLQuery to Return"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "StartActivity",
+        "name": "StartActivity",
+        "description": "NoOp Activity",
+        "activity": {
+          "ref": "github.com/project-flogo/contrib/activity/noop"
+        }
+      },
+      {
+        "id": "PostgreSQLQuery",
+        "name": "PostgreSQLQuery",
+        "description": "This activity executes query on a PostgreSQL database",
+        "settings": {
+          "retryOnError": {
+            "count": 0,
+            "interval": 0
+          }
+        },
+        "activity": {
+          "ref": "github.com/tibco/wi-postgres/src/app/PostgreSQL/activity/query",
+          "input": {
+            "Connection": "conn://PostgreSQL.fgconn",
+            "QueryName": "",
+            "Schema": "public",
+            "Query": "SELECT * FROM public.orders where customer_id=?customerid\nORDER BY order_id ASC;",
+            "manualmode": false,
+            "Fields": [
+              {
+                "FieldName": "customerid",
+                "Parameter": true,
+                "Selected": false,
+                "Type": "INTEGER",
+                "isEditable": false
+              },
+              {
+                "FieldName": "order_id",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "INTEGER",
+                "isEditable": false
+              },
+              {
+                "FieldName": "customer_id",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "INTEGER",
+                "isEditable": false
+              },
+              {
+                "FieldName": "order_date",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "DATE",
+                "isEditable": false
+              },
+              {
+                "FieldName": "total_amount",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "NUMERIC",
+                "isEditable": false
+              },
+              {
+                "FieldName": "status",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "VARCHAR",
+                "isEditable": false
+              },
+              {
+                "FieldName": "created_at",
+                "Parameter": false,
+                "Selected": true,
+                "Type": "TIMESTAMP",
+                "isEditable": false
+              }
+            ],
+            "RuntimeQuery": "",
+            "State": "94ecadc9-ea49-4e62-b87d-e36bc6aa194cSELECT * FROM public.orders where customer_id=?customerid\nORDER BY order_id ASC;",
+            "input": {
+              "mapping": {
+                "parameters": {
+                  "customerid": "=$flow.arguments.customerID"
+                }
+              }
+            }
+          },
+          "schemas": {
+            "input": {
+              "input": {
+                "type": "json",
+                "value": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"definitions\":{},\"properties\":{\"parameters\":{\"type\":\"object\",\"properties\":{\"customerid\":{\"type\":\"integer\"}}}}}",
+                "fe_metadata": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"definitions\":{},\"properties\":{\"parameters\":{\"type\":\"object\",\"properties\":{\"customerid\":{\"type\":\"integer\"}}}}}"
+              }
+            },
+            "output": {
+              "Output": {
+                "type": "json",
+                "value": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"definitions\":{},\"properties\":{\"records\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"order_id\":{\"type\":\"integer\"},\"customer_id\":{\"type\":\"integer\"},\"order_date\":{\"type\":\"string\",\"format\":\"date\"},\"total_amount\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"},\"created_at\":{\"type\":\"string\",\"format\":\"time\"}}}}}}",
+                "fe_metadata": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"definitions\":{},\"properties\":{\"records\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"order_id\":{\"type\":\"integer\"},\"customer_id\":{\"type\":\"integer\"},\"order_date\":{\"type\":\"string\",\"format\":\"date\"},\"total_amount\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"},\"created_at\":{\"type\":\"string\",\"format\":\"time\"}}}}}}"
+              }
+            }
+          },
+          "feSchemaMap": {}
+        }
+      },
+      {
+        "id": "Return",
+        "name": "Return",
+        "description": "Simple Return Activity",
+        "activity": {
+          "ref": "github.com/project-flogo/contrib/activity/actreturn",
+          "settings": {
+            "mappings": {
+              "toolResult": {
+                "mapping": {
+                  "data": "=coerce.toString($activity[PostgreSQLQuery].Output)"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "fe_metadata": "eyJTdGFydEFjdGl2aXR5Ijp7IngiOjEwMCwieSI6MTAwfSwiUG9zdGdyZVNRTFF1ZXJ5Ijp7IngiOjI1NiwieSI6MTAzfSwiUmV0dXJuIjp7IngiOjQ4MSwieSI6OTl9fQ==",
+    "metadata": {
+      "input": [
+        {
+          "name": "arguments",
+          "type": "object",
+          "schema": {
+            "type": "json",
+            "value": "{\"customerID\":{\"type\":\"integer\",\"description\":\"The unique identifier for the customer\"}}"
+          }
+        },
+        {
+          "name": "httpHeaders",
+          "type": "params"
+        },
+        {
+          "name": "_meta",
+          "type": "object"
+        }
+      ],
+      "output": [
+        {
+          "name": "response",
+          "type": "object",
+          "schema": {
+            "type": "json",
+            "value": "{\"data\":{\"type\":\"string\"},\"audience\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"priority\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"}}"
+          }
+        },
+        {
+          "name": "structuredContent",
+          "type": "object"
+        },
+        {
+          "name": "httpResponseHeaders",
+          "type": "object"
+        }
+      ],
+      "fe_metadata": {
+        "input": "{\"type\":\"object\",\"title\":\"MCPServer\",\"properties\":{\"arguments\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"customerID\":{\"type\":\"integer\",\"description\":\"The unique identifier for the customer\"}},\"required\":[\"customerID\"]},\"httpHeaders\":{\"type\":\"params\"},\"_meta\":{\"type\":\"object\",\"enablecoercing\":true}}}",
+        "output": "{\"type\":\"object\",\"title\":\"Inputs\",\"properties\":{\"response\":{\"type\":\"object\",\"properties\":{\"data\":{\"type\":\"string\"},\"audience\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"priority\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"}}},\"structuredContent\":{\"type\":\"object\"},\"httpResponseHeaders\":{\"type\":\"object\"}},\"required\":[\"response\"]}"
+      }
+    },
+    "triggerHandlers": [
+      {
+        "trigger": "trigger://MCPServer.fgtrigger",
+        "action": {
+          "input": {
+            "arguments": "=$.arguments"
+          },
+          "output": {
+            "response": {
+              "mapping": {
+                "data": "=$.toolResult.data"
+              }
+            }
+          }
+        },
+        "reply": {
+          "outputSchema": ""
+        },
+        "schemas": {
+          "reply": {
+            "response": {
+              "type": "json",
+              "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"data\": {\r\n      \"type\": \"string\"\r\n    },\r\n    \"audience\": {\r\n      \"type\": \"array\",\r\n      \"items\": {\r\n        \"type\": \"string\"\r\n      }\r\n    },\r\n    \"priority\": {\r\n      \"type\": \"number\"\r\n    },\r\n    \"error\": {\r\n      \"type\": \"string\"\r\n    }\r\n  }\r\n}",
+              "fe_metadata": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"data\": {\r\n      \"type\": \"string\"\r\n    },\r\n    \"audience\": {\r\n      \"type\": \"array\",\r\n      \"items\": {\r\n        \"type\": \"string\"\r\n      }\r\n    },\r\n    \"priority\": {\r\n      \"type\": \"number\"\r\n    },\r\n    \"error\": {\r\n      \"type\": \"string\"\r\n    }\r\n  }\r\n}"
+            }
+          },
+          "output": {
+            "arguments": {
+              "type": "json",
+              "value": "{\r\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"customerID\": {\r\n      \"type\": \"integer\",\r\n      \"description\": \"The unique identifier for the customer\"\r\n    }\r\n  },\r\n  \"required\": [\"customerID\"]\r\n}",
+              "fe_metadata": "{\r\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"customerID\": {\r\n      \"type\": \"integer\",\r\n      \"description\": \"The unique identifier for the customer\"\r\n    }\r\n  },\r\n  \"required\": [\"customerID\"]\r\n}"
+            }
+          }
+        },
+        "settings": {
+          "handlerType": "Tool",
+          "resourceUri": "",
+          "handlerName": "GetOrders",
+          "handlerDescription": "Get a list of orders for a specific customerID",
+          "toolTitle": "",
+          "readOnlyToolHint": false,
+          "destructiveToolHint": false,
+          "idempotentToolHint": false,
+          "openWorldToolHint": true,
+          "scope": ""
+        }
+      }
+    ]
+  },
+  "imports": [
+    "github.com/project-flogo/flow",
+    "github.com/project-flogo/contrib/activity/noop",
+    "github.com/tibco/wi-postgres/src/app/PostgreSQL/activity/query",
+    "github.com/project-flogo/contrib/activity/actreturn",
+    "github.com/project-flogo/contrib/function/coerce"
+  ],
+  "contrib": "W3sicmVmIjoiZ2l0aHViLmNvbS90aWJjby9mbG9nby1tY3Avc3JjL2FwcC9NQ1AiLCJpZCI6Ik1DUCIsInZlcnNpb24iOiIzLjAuNSIsInRhZyI6IjMuMC41LWIyNyIsIm5hbWUiOiJNb2RlbCBDb250ZXh0IFByb3RvY29sIChNQ1ApIiwiczNsb2NhdGlvbiI6IlRpYmNvL01DUCIsImlzVXNlckV4dGVuc2lvbiI6ZmFsc2V9LHsicmVmIjoiZ2l0aHViLmNvbS90aWJjby93aS1wb3N0Z3Jlcy9zcmMvYXBwL1Bvc3RncmVTUUwiLCJpZCI6IlBvc3RncmVTUUwiLCJ2ZXJzaW9uIjoiMy43LjMiLCJ0YWciOiIzLjcuMy1iMzkiLCJuYW1lIjoiUG9zdGdyZVNRTCIsInMzbG9jYXRpb24iOiJUaWJjby9Qb3N0Z3JlU1FMIiwiaXNVc2VyRXh0ZW5zaW9uIjpmYWxzZX1d"
+}
