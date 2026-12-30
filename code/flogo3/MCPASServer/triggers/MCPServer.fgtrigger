@@ -1,0 +1,114 @@
+{
+  "type": "flogo:trigger",
+  "imports": [
+    "github.com/tibco/flogo-mcp/src/app/MCP/trigger/mcpserver"
+  ],
+  "data": {
+    "ref": "github.com/tibco/flogo-mcp/src/app/MCP/trigger/mcpserver",
+    "settings": {
+      "serverName": "ActiveSpacesDataGridMCP",
+      "serverVersion": "1.0.0",
+      "serverType": "HTTP",
+      "serverPort": "8080",
+      "statelessServer": false,
+      "serverEndpointPath": "/mcp",
+      "enableTLS": false,
+      "serverCertificate": "",
+      "serverPrivateKey": "",
+      "authType": "None",
+      "authToken": "",
+      "jwtIssuer": "",
+      "jwtAudience": "",
+      "oauthIssuer": "",
+      "oauthJWKSURL": "",
+      "oauthAudience": "",
+      "oauthAuthorizationServers": "",
+      "oauthRequiredScopes": "",
+      "oauthResourceURL": ""
+    },
+    "description": "Flogo MCP server for Agentic AI",
+    "schemas": {
+      "settings": {
+        "serverName": {
+          "type": "string",
+          "value": "ActiveSpacesDataGridMCP"
+        },
+        "serverVersion": {
+          "type": "string",
+          "value": "1.0.0"
+        },
+        "serverType": {
+          "type": "string",
+          "value": "HTTP"
+        },
+        "serverPort": {
+          "type": "string",
+          "value": "8080"
+        },
+        "statelessServer": {
+          "type": "boolean",
+          "value": false
+        },
+        "serverEndpointPath": {
+          "type": "string",
+          "value": "/mcp"
+        },
+        "enableTLS": {
+          "type": "boolean",
+          "value": false
+        },
+        "serverCertificate": {
+          "type": "string",
+          "value": ""
+        },
+        "serverPrivateKey": {
+          "type": "string",
+          "value": ""
+        },
+        "authType": {
+          "type": "string",
+          "value": "None"
+        },
+        "authToken": {
+          "type": "string",
+          "value": ""
+        },
+        "jwtIssuer": {
+          "type": "string",
+          "value": ""
+        },
+        "jwtAudience": {
+          "type": "string",
+          "value": ""
+        },
+        "oauthIssuer": {
+          "type": "string",
+          "value": ""
+        },
+        "oauthJWKSURL": {
+          "type": "string",
+          "value": ""
+        },
+        "oauthAudience": {
+          "type": "string",
+          "value": ""
+        },
+        "oauthAuthorizationServers": {
+          "type": "string",
+          "value": ""
+        },
+        "oauthRequiredScopes": {
+          "type": "string",
+          "value": ""
+        },
+        "oauthResourceURL": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    "name": "flogo-mcp-mcpsever",
+    "title": "MCPServer"
+  },
+  "contrib": "W3sicmVmIjoiZ2l0aHViLmNvbS90aWJjby9mbG9nby1tY3Avc3JjL2FwcC9NQ1AiLCJpZCI6Ik1DUCIsInZlcnNpb24iOiIzLjAuNSIsInRhZyI6IjMuMC41LWIyNyIsIm5hbWUiOiJNb2RlbCBDb250ZXh0IFByb3RvY29sIChNQ1ApIiwiczNsb2NhdGlvbiI6IlRpYmNvL01DUCIsImlzVXNlckV4dGVuc2lvbiI6ZmFsc2V9XQ=="
+}

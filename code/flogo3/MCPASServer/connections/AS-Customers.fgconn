@@ -1,0 +1,22 @@
+{
+  "type": "flogo:connection",
+  "imports": [
+    "github.com/tibco/flogo-activespaces/src/app/ActiveSpaces/connector/as"
+  ],
+  "data": {
+    "name": "",
+    "ref": "github.com/tibco/flogo-activespaces/src/app/ActiveSpaces/connector/as",
+    "isGlobal": false,
+    "settings": {
+      "name": "",
+      "description": "AS Customers datagrid",
+      "gridUrl": "=$property[\"ActiveSpacesDataGrid.GridURL\"]",
+      "useTrustFile": false,
+      "trustFile": "",
+      "gridName": "=$property[\"ActiveSpacesDataGrid.GridName\"]",
+      "username": "",
+      "password": ""
+    }
+  },
+  "contrib": "W3sicmVmIjoiZ2l0aHViLmNvbS90aWJjby9mbG9nby1hY3RpdmVzcGFjZXMvc3JjL2FwcC9BY3RpdmVTcGFjZXMiLCJpZCI6IkFjdGl2ZVNwYWNlcyIsInZlcnNpb24iOiIzLjEuMCIsInRhZyI6IjMuMS4wLWIyMCIsIm5hbWUiOiJUSUJDTyBBY3RpdmVTcGFjZXMiLCJzM2xvY2F0aW9uIjoiVGliY28vQWN0aXZlU3BhY2VzIiwiaXNVc2VyRXh0ZW5zaW9uIjpmYWxzZX1d"
+}

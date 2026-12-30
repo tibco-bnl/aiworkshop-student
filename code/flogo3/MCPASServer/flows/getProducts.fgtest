@@ -1,0 +1,9 @@
+{
+  "tests": {
+    "getProducts-tc001": {
+      "name": "getProducts-tc001",
+      "disabled": false
+    }
+  },
+  "type": "flogo:testcase"
+}

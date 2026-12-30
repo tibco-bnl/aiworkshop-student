@@ -1,0 +1,15 @@
+{
+  "tests": {
+    "getOrderItems-tc001": {
+      "name": "getOrderItems-tc001",
+      "disabled": false,
+      "description": "order id valid",
+      "flowInputs": {
+        "arguments": {
+          "orderID": 36
+        }
+      }
+    }
+  },
+  "type": "flogo:testcase"
+}

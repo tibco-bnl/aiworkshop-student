@@ -1,0 +1,32 @@
+{
+  "type": "flogo:properties",
+  "data": {
+    "defaultProfile": "default",
+    "properties": [
+      {
+        "name": "ActiveSpacesDataGrid.GridURL",
+        "type": "string"
+      },
+      {
+        "name": "ActiveSpacesDataGrid.GridName",
+        "type": "string"
+      },
+      {
+        "name": "ActiveSpacesDataGrid.UserName",
+        "type": "string"
+      },
+      {
+        "name": "ActiveSpacesDataGrid.Password",
+        "type": "string"
+      }
+    ],
+    "profiles": {
+      "default": {
+        "ActiveSpacesDataGrid.GridURL": "http://localhost:38080",
+        "ActiveSpacesDataGrid.GridName": "tp-as",
+        "ActiveSpacesDataGrid.UserName": "",
+        "ActiveSpacesDataGrid.Password": ""
+      }
+    }
+  }
+}

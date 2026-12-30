@@ -1,0 +1,11 @@
+{
+  "tests": [
+    "getProducts.fgtest:getProducts-tc001",
+    "getCustomers.fgtest:getCustomers-tc001",
+    "getOrders.fgtest:getOrders-tc001",
+    "getOrderItems.fgtest:getOrderItems-tc001"
+  ],
+  "type": "flogo:testsuite",
+  "name": "TestSuit1",
+  "disabled": false
+}

@@ -1,0 +1,15 @@
+{
+  "tests": {
+    "getOrders-tc001": {
+      "name": "getOrders-tc001",
+      "disabled": false,
+      "description": "CustomerID present.",
+      "flowInputs": {
+        "arguments": {
+          "customerID": 1
+        }
+      }
+    }
+  },
+  "type": "flogo:testcase"
+}

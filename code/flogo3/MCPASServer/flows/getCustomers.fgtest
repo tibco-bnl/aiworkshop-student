@@ -1,0 +1,9 @@
+{
+  "tests": {
+    "getCustomers-tc001": {
+      "name": "getCustomers-tc001",
+      "disabled": false
+    }
+  },
+  "type": "flogo:testcase"
+}
